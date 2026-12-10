@@ -14,7 +14,7 @@ Sinun ei tarvitse osata mitään etukäteen. Saat pysähtyä milloin tahansa ja 
 
 Valitse yksi. Voit vaihtaa polkua myöhemmin.
 
-<div class="polut" markdown>
+<div class="polut">
 
 <a class="polku" href="polku-1-selain/">
   <span class="ikoni">🗣️</span>
@@ -45,7 +45,7 @@ Valitse yksi. Voit vaihtaa polkua myöhemmin.
 ## Näin Poju toimii
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Valitse polku"] --> B["Tee yksi askel"]
     B --> C{"Onnistuiko?"}
     C -- "Kyllä ✅" --> D["Seuraava askel"]
