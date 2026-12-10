@@ -1,5 +1,7 @@
 ---
 title: <Askeleen nimi, esim. "Sallitaan mikrofoni selaimessa">
+hide:
+  - toc
 polku: <1–4>
 aika: <rehellinen arvio aloittelijalle, esim. "10–20 minuuttia">
 ---
@@ -12,10 +14,17 @@ aika: <rehellinen arvio aloittelijalle, esim. "10–20 minuuttia">
 
 ⏱️ **Varaa aikaa:** <aika>
 
-<!-- Suora ketju: kuvakerivi. Haarautuva kaavio: Mermaid "flowchart TD". Ks. CONTRIBUTING.md → Asettelu. -->
+<!-- Halutessasi suora ketju kuvakerivinä tähän (ks. CONTRIBUTING.md → Asettelu). -->
 
-![<Alt-teksti: mitä kuvassa näkyy>](../kuvat/<polku>/<kuva>.png){ .puhelinkuva }
-<!-- Poista { .puhelinkuva }, jos kuva on otettu tietokoneelta. -->
+<div class="kaksi-paneelia" markdown>
+
+<div class="kuvapaneeli" markdown>
+
+![<Alt-teksti: mitä kuvassa näkyy>](../kuvat/<polku>/<kuva>.png)
+
+</div>
+
+<div class="ohjepaneeli" markdown>
 
 ## Tee näin
 
@@ -49,6 +58,10 @@ aika: <rehellinen arvio aloittelijalle, esim. "10–20 minuuttia">
     Tein näin: [mitä teit]. Odotin näkeväni: [mitä odotit]. Näin kuitenkin: [mitä tapahtui].
     Selitä yksinkertaisesti suomeksi, mitä tämä tarkoittaa ja mitä teen seuraavaksi.
     ```
+
+</div>
+
+</div>
 
 ---
 

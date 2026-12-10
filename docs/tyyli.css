@@ -148,3 +148,135 @@
   border-radius: 1rem;
   box-shadow: var(--md-shadow-z1);
 }
+
+/* ------------------------------------------------------------------
+   Kaksi paneelia askelsivuilla: 🖼️ kuvapaneeli (neliö) + 📝 ohjepaneeli.
+   Pystynäytöllä allekkain, vaakanäytöllä vierekkäin. Asettelu valitaan
+   näytön suunnan mukaan, joten puhelimen kääntäminen vaihtaa sen.
+   ------------------------------------------------------------------ */
+.kaksi-paneelia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.md-typeset .kuvapaneeli {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  box-sizing: border-box;
+}
+
+.md-typeset .kuvapaneeli p {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-typeset .kuvapaneeli img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.md-typeset .ohjepaneeli > h2:first-child {
+  margin-top: 0;
+}
+
+@media screen and (orientation: landscape) and (min-width: 40em) {
+  .kaksi-paneelia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  /* Kuva pysyy näkyvissä, kun ohjeita vieritetään. Neliö mahtuu aina ruudun korkeuteen. */
+  .md-typeset .kuvapaneeli {
+    position: sticky;
+    top: 4rem;
+    width: min(100%, calc(100vh - 6rem));
+    max-width: none;
+  }
+}
+
+/* Tietokoneella yläpalkissa on myös välilehdet, joten tarvitaan enemmän tilaa ylhäällä. */
+@media screen and (orientation: landscape) and (min-width: 76.25em) {
+  .md-typeset .kuvapaneeli {
+    top: 7rem;
+    width: min(100%, calc(100vh - 9rem));
+  }
+}
+
+/* Vaakanäytöllä myös ohjepaneelilla on kehys: kaksi laatikkoa vierekkäin. */
+@media screen and (orientation: landscape) and (min-width: 40em) {
+  .md-typeset .ohjepaneeli {
+    border: 2px solid var(--md-default-fg-color--lightest);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem 0;
+  }
+}
+
+/* Pystynäytöllä kuva pysyy ruudun yläosassa (noin 40 %), ja ohjeet vierivät sen alla. */
+@media screen and (orientation: portrait) {
+  .md-typeset .kuvapaneeli {
+    position: sticky;
+    top: 2.4rem;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    height: 40vh;
+    aspect-ratio: auto;
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 2px solid var(--md-default-fg-color--lightest);
+    border-radius: 0;
+    background: var(--md-default-bg-color);
+    box-shadow: 0 0.5rem 0.75rem -0.5rem rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* ↓-nuoli ohjepaneelin alareunassa niin kauan kuin tekstiä on jäljellä (js/jatkuu.js). */
+.md-typeset .jatkuu {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 0 0.75rem;
+  margin-top: -2rem;
+  background: linear-gradient(to bottom, transparent, var(--md-default-bg-color) 60%);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.md-typeset .jatkuu.piilossa {
+  opacity: 0;
+}
+
+.md-typeset .jatkuu button {
+  pointer-events: auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset .jatkuu.piilossa button {
+  pointer-events: none;
+}

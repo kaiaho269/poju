@@ -44,6 +44,9 @@ plugins:
 extra_css:
   - tyyli.css
 
+extra_javascript:
+  - js/jatkuu.js
+
 markdown_extensions:
   - admonition
   - attr_list

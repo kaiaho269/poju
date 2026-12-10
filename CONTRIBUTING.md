@@ -48,7 +48,9 @@ Suunnittele ensin puhelimelle. Leveä näyttö saa saman sisällön levitettynä
     Pidä tekstit lyhyinä (1–3 sanaa) ja laatikoita enintään viisi.
 
 - **Haarautuva kaavio (kyllä/ei-valintoja, paluunuolia):** Mermaid, aina pystysuunnassa (`flowchart TD`). Tietokoneella sen leveys rajataan automaattisesti.
-- **Puhelimesta otettu kuvakaappaus:** lisää perään `{ .puhelinkuva }`, niin kuva näkyy tietokoneellakin puhelimen kokoisena:
+- **Askelsivu: kaksi paneelia.** Jokainen askelsivu jakautuu 🖼️ kuvapaneeliin ja 📝 ohjepaneeliin (pohja: `Templates/askel.md`). Kuva pysyy aina näkyvissä: vaakanäytöllä vasemmalla, pystynäytöllä ruudun yläosassa. Ohjeet vierivät sen vieressä tai alla, ja ↓-nuoli näyttää, että tekstiä on lisää. Vieritettävää aluetta on vain yksi, koko sivu, jotta kukaan ei eksy laatikon sisään.
+    - Kuvapaneeliin tulee **yksi kuva**, joka näyttää, miltä ruudun pitäisi askeleen aikana näyttää. Neliön tai pystykuvan muotoinen kuva sopii parhaiten.
+- **Puhelimesta otettu kuvakaappaus muualla sivulla:** lisää perään `{ .puhelinkuva }`, niin kuva näkyy tietokoneellakin puhelimen kokoisena:
 
     ```markdown
     ![Selain kysyy lupaa mikrofonille](../kuvat/polku-1/mikrofonilupa.png){ .puhelinkuva }

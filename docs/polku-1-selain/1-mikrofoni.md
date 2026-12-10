@@ -1,5 +1,7 @@
 ---
 title: Salli mikrofoni
+hide:
+  - toc
 ---
 
 # Askel 1: Salli mikrofoni
@@ -17,6 +19,16 @@ title: Salli mikrofoni
 - 🔊 Kuulet vastauksen
 
 </div>
+
+<div class="kaksi-paneelia" markdown>
+
+<div class="kuvapaneeli" markdown>
+
+![Selaimen ikkuna, jossa kysytään: Sallitaanko mikrofonin käyttö? Vaihtoehdot ovat Estä ja Salli. Salli-painike on korostettu.](../kuvat/polku-1/mikrofonilupa.svg)
+
+</div>
+
+<div class="ohjepaneeli" markdown>
 
 ## Tee näin
 
@@ -49,6 +61,10 @@ title: Salli mikrofoni
     Painoin mikrofonia, mutta [mitä tapahtui].
     Selitä yksinkertaisesti suomeksi, miten saan mikrofonin toimimaan.
     ```
+
+</div>
+
+</div>
 
 ---
 
