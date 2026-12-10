@@ -261,6 +261,10 @@
 
 .md-typeset .jatkuu.piilossa {
   opacity: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
 }
 
 .md-typeset .jatkuu button {
@@ -279,4 +283,17 @@
 
 .md-typeset .jatkuu.piilossa button {
   pointer-events: none;
+}
+
+/* Puhelin vaakatasossa (matala ruutu): yläpalkki ei jää ruudun yläreunaan vaan vierii pois,
+   jolloin kuva ja ohjeet saavat koko ruudun korkeuden. Tietokoneeseen tämä ei vaikuta. */
+@media screen and (orientation: landscape) and (max-height: 32em) {
+  .md-header {
+    position: relative;
+  }
+
+  .md-typeset .kuvapaneeli {
+    top: 0.5rem;
+    width: min(100%, calc(100vh - 1rem));
+  }
 }
