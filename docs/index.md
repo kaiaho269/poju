@@ -49,9 +49,8 @@ flowchart TD
     A["Valitse polku"] --> B["Tee yksi askel"]
     B --> C{"Onnistuiko?"}
     C -- "Kyllä ✅" --> D["Seuraava askel"]
-    C -- "Ei vielä 🆘" --> E["Katso vinkit tai kysy tekoälyltä"]
-    E --> B
-    D --> B
+    C -- "Ei vielä 🆘" --> E["Katso vinkit tai<br>kysy tekoälyltä"]
+    E -. "Kokeile uudelleen" .-> B
 ```
 
 Jokaisessa askeleessa on kolme apua:
