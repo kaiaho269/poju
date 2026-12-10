@@ -29,6 +29,29 @@ Kiitos, että haluat auttaa! Poju on yhteinen projekti, ja jokainen korjaus autt
 
 Jokainen askel noudattaa pohjaa [`Templates/askel.md`](Templates/askel.md).
 
+## Asettelu: mobiili ensin
+
+Suunnittele ensin puhelimelle. Leveä näyttö saa saman sisällön levitettynä.
+
+- **Suora ketju (A → B → C):** käytä kuvakeriviä, älä Mermaid-kaaviota. Se näkyy puhelimessa allekkain ja tietokoneella yhtenä rivinä:
+
+    ```markdown
+    <div class="ketju" markdown>
+
+    - 🎤 Mikrofoni
+    - 🌐 Selain
+    - 🤖 Tekoäly
+
+    </div>
+    ```
+
+    Pidä tekstit lyhyinä (1–3 sanaa) ja laatikoita enintään viisi.
+
+- **Haarautuva kaavio (kyllä/ei-valintoja, paluunuolia):** Mermaid, aina pystysuunnassa (`flowchart TD`). Tietokoneella sen leveys rajataan automaattisesti.
+- **Askelsivu: kaksi paneelia.** Jokainen askelsivu jakautuu 🖼️ kuvapaneeliin ja 📝 ohjepaneeliin (pohja: `Templates/askel.md`). Kuva pysyy aina näkyvissä: vaakanäytöllä vasemmalla, pystynäytöllä ruudun yläosassa. Ohjeet vierivät sen vieressä tai alla, ja ↓-nuoli näyttää, että tekstiä on lisää. Vieritettävää aluetta on vain yksi, koko sivu, jotta kukaan ei eksy laatikon sisään.
+    - Kuvapaneeliin tulee **yksi kuva**, joka näyttää, miltä ruudun pitäisi askeleen aikana näyttää. Neliön tai pystykuvan muotoinen kuva sopii parhaiten.
+- **Kuvakaappaukset:** lisää tavalliseen tapaan, puhelimesta tai tietokoneelta. Sivusto rajaa kuvan koon automaattisesti, joten mitään luokkia ei tarvita.
+
 ## Kuvat
 
 - Kuvat tallennetaan kansioon `docs/kuvat/<polku>/`. Käytä kuvaavia nimiä, esimerkiksi `open-webui-kirjautuminen.png`.

@@ -1,5 +1,7 @@
 ---
 title: Salli mikrofoni
+hide:
+  - toc
 ---
 
 # Askel 1: Salli mikrofoni
@@ -8,13 +10,25 @@ title: Salli mikrofoni
 
 ⏱️ **Varaa aikaa:** 5–15 minuuttia.
 
-```mermaid
-flowchart TD
-    A["🗣️ Sinä puhut"] --> B["🎤 Mikrofoni"]
-    B --> C["🌐 Selain"]
-    C --> D["🤖 Tekoäly"]
-    D --> E["🔊 Kuulet vastauksen"]
-```
+<div class="ketju" markdown>
+
+- 🗣️ Sinä puhut
+- 🎤 Mikrofoni
+- 🌐 Selain
+- 🤖 Tekoäly
+- 🔊 Kuulet vastauksen
+
+</div>
+
+<div class="kaksi-paneelia" markdown>
+
+<div class="kuvapaneeli" markdown>
+
+![Selaimen ikkuna, jossa kysytään: Sallitaanko mikrofonin käyttö? Vaihtoehdot ovat Estä ja Salli. Salli-painike on korostettu.](../kuvat/polku-1/mikrofonilupa.svg)
+
+</div>
+
+<div class="ohjepaneeli" markdown>
 
 ## Tee näin
 
@@ -47,6 +61,10 @@ flowchart TD
     Painoin mikrofonia, mutta [mitä tapahtui].
     Selitä yksinkertaisesti suomeksi, miten saan mikrofonin toimimaan.
     ```
+
+</div>
+
+</div>
 
 ---
 

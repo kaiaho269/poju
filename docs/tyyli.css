@@ -8,7 +8,7 @@
 /* Etusivun polkukortit */
 .polut {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
   margin: 1.5rem 0;
 }
@@ -46,9 +46,258 @@
   color: var(--md-default-fg-color--light);
 }
 
+/* Leveällä näytöllä kortit 2 × 2, jotta neljä polkua on symmetrisesti. */
+@media screen and (min-width: 45em) {
+  .polut {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Isot painikkeet */
 .md-typeset .md-button {
   font-size: 1.05rem;
   padding: 0.7em 1.6em;
   border-radius: 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+   Mobiili ensin: puhelin on oletus, leveämmät näytöt saavat lisää.
+   ------------------------------------------------------------------ */
+
+/* Kuvakerivi suorille ketjuille (A → B → C).
+   Puhelimessa allekkain ↓-nuolin, leveällä näytöllä vierekkäin →-nuolin.
+   Nuolet ovat laatikoiden välissä, eivät niiden sisällä. */
+.md-typeset .ketju ul {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.md-typeset .ketju li {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.md-typeset .ketju li + li {
+  margin-top: 1.75rem;
+}
+
+.md-typeset .ketju li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -1.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+@media screen and (min-width: 45em) {
+  /* Yksi rivi: laatikot jakavat leveyden tasan, pitkä teksti rivittyy laatikon sisällä. */
+  .md-typeset .ketju ul {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .md-typeset .ketju li {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.85em;
+  }
+
+  .md-typeset .ketju li + li {
+    margin-top: 0;
+    margin-left: 1.75rem;
+  }
+
+  .md-typeset .ketju li + li::before {
+    content: "→";
+    top: 50%;
+    left: -1.35rem;
+    transform: translateY(-50%);
+  }
+}
+
+/* Mermaid-kaaviot: leveällä näytöllä rajattu leveys ja keskitys,
+   ettei pystykaavio kasva koko ruudun kokoiseksi. */
+@media screen and (min-width: 45em) {
+  .md-typeset .mermaid {
+    max-width: 30rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Kuvat rajataan automaattisesti: korkeintaan 70 % ruudun korkeudesta ja keskitettyinä.
+   Puhelimen pystykuvakaappaus ei siis veny tietokoneella koko ruudun kokoiseksi,
+   eikä kirjoittajan tarvitse muistaa mitään erikseen. */
+.md-typeset img {
+  max-height: 70vh;
+  width: auto;
+}
+
+.md-typeset p > img:only-child {
+  display: block;
+  margin: 1rem auto;
+  border-radius: 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+   Kaksi paneelia askelsivuilla: 🖼️ kuvapaneeli (neliö) + 📝 ohjepaneeli.
+   Pystynäytöllä allekkain, vaakanäytöllä vierekkäin. Asettelu valitaan
+   näytön suunnan mukaan, joten puhelimen kääntäminen vaihtaa sen.
+   ------------------------------------------------------------------ */
+.kaksi-paneelia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.md-typeset .kuvapaneeli {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  box-sizing: border-box;
+}
+
+.md-typeset .kuvapaneeli p {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-typeset .kuvapaneeli img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.md-typeset .ohjepaneeli > h2:first-child {
+  margin-top: 0;
+}
+
+@media screen and (orientation: landscape) and (min-width: 40em) {
+  .kaksi-paneelia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  /* Kuva pysyy näkyvissä, kun ohjeita vieritetään. Neliö mahtuu aina ruudun korkeuteen. */
+  .md-typeset .kuvapaneeli {
+    position: sticky;
+    top: 4rem;
+    width: min(100%, calc(100vh - 6rem));
+    max-width: none;
+  }
+}
+
+/* Tietokoneella yläpalkissa on myös välilehdet, joten tarvitaan enemmän tilaa ylhäällä. */
+@media screen and (orientation: landscape) and (min-width: 76.25em) {
+  .md-typeset .kuvapaneeli {
+    top: 7rem;
+    width: min(100%, calc(100vh - 9rem));
+  }
+}
+
+/* Vaakanäytöllä myös ohjepaneelilla on kehys: kaksi laatikkoa vierekkäin. */
+@media screen and (orientation: landscape) and (min-width: 40em) {
+  .md-typeset .ohjepaneeli {
+    border: 2px solid var(--md-default-fg-color--lightest);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem 0;
+  }
+}
+
+/* Pystynäytöllä kuva pysyy ruudun yläosassa (noin 40 %), ja ohjeet vierivät sen alla. */
+@media screen and (orientation: portrait) {
+  .md-typeset .kuvapaneeli {
+    position: sticky;
+    top: 2.4rem;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    height: 40vh;
+    aspect-ratio: auto;
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 2px solid var(--md-default-fg-color--lightest);
+    border-radius: 0;
+    background: var(--md-default-bg-color);
+    box-shadow: 0 0.5rem 0.75rem -0.5rem rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* ↓-nuoli ohjepaneelin alareunassa niin kauan kuin tekstiä on jäljellä (js/jatkuu.js). */
+.md-typeset .jatkuu {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 0 0.75rem;
+  margin-top: -2rem;
+  background: linear-gradient(to bottom, transparent, var(--md-default-bg-color) 60%);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.md-typeset .jatkuu.piilossa {
+  opacity: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.md-typeset .jatkuu button {
+  pointer-events: auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset .jatkuu.piilossa button {
+  pointer-events: none;
+}
+
+/* Puhelin vaakatasossa (matala ruutu): yläpalkki ei jää ruudun yläreunaan vaan vierii pois,
+   jolloin kuva ja ohjeet saavat koko ruudun korkeuden. Tietokoneeseen tämä ei vaikuta. */
+@media screen and (orientation: landscape) and (max-height: 32em) {
+  .md-header {
+    position: relative;
+  }
+
+  .md-typeset .kuvapaneeli {
+    top: 0.5rem;
+    width: min(100%, calc(100vh - 1rem));
+  }
 }
