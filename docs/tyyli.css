@@ -139,14 +139,18 @@
   }
 }
 
-/* Puhelimesta otetut kuvakaappaukset: puhelimen levyisinä, keskitettyinä.
-   Käyttö: ![Alt-teksti](kuva.png){ .puhelinkuva } */
-.md-typeset img.puhelinkuva {
+/* Kuvat rajataan automaattisesti: korkeintaan 70 % ruudun korkeudesta ja keskitettyinä.
+   Puhelimen pystykuvakaappaus ei siis veny tietokoneella koko ruudun kokoiseksi,
+   eikä kirjoittajan tarvitse muistaa mitään erikseen. */
+.md-typeset img {
+  max-height: 70vh;
+  width: auto;
+}
+
+.md-typeset p > img:only-child {
   display: block;
-  max-width: min(100%, 20rem);
   margin: 1rem auto;
-  border-radius: 1rem;
-  box-shadow: var(--md-shadow-z1);
+  border-radius: 0.75rem;
 }
 
 /* ------------------------------------------------------------------
