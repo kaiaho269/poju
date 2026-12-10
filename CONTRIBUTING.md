@@ -29,6 +29,33 @@ Kiitos, että haluat auttaa! Poju on yhteinen projekti, ja jokainen korjaus autt
 
 Jokainen askel noudattaa pohjaa [`Templates/askel.md`](Templates/askel.md).
 
+## Asettelu: mobiili ensin
+
+Suunnittele ensin puhelimelle. Leveä näyttö saa saman sisällön levitettynä.
+
+- **Suora ketju (A → B → C):** käytä kuvakeriviä, älä Mermaid-kaaviota. Se näkyy puhelimessa allekkain ja tietokoneella yhtenä rivinä:
+
+    ```markdown
+    <div class="ketju" markdown>
+
+    - 🎤 Mikrofoni
+    - 🌐 Selain
+    - 🤖 Tekoäly
+
+    </div>
+    ```
+
+    Pidä tekstit lyhyinä (1–3 sanaa) ja laatikoita enintään viisi.
+
+- **Haarautuva kaavio (kyllä/ei-valintoja, paluunuolia):** Mermaid, aina pystysuunnassa (`flowchart TD`). Tietokoneella sen leveys rajataan automaattisesti.
+- **Puhelimesta otettu kuvakaappaus:** lisää perään `{ .puhelinkuva }`, niin kuva näkyy tietokoneellakin puhelimen kokoisena:
+
+    ```markdown
+    ![Selain kysyy lupaa mikrofonille](../kuvat/polku-1/mikrofonilupa.png){ .puhelinkuva }
+    ```
+
+- **Tietokoneen kuvakaappaus:** tavalliseen tapaan, ilman luokkaa.
+
 ## Kuvat
 
 - Kuvat tallennetaan kansioon `docs/kuvat/<polku>/`. Käytä kuvaavia nimiä, esimerkiksi `open-webui-kirjautuminen.png`.

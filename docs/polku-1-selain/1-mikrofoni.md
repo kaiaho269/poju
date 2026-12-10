@@ -8,13 +8,15 @@ title: Salli mikrofoni
 
 ⏱️ **Varaa aikaa:** 5–15 minuuttia.
 
-```mermaid
-flowchart TD
-    A["🗣️ Sinä puhut"] --> B["🎤 Mikrofoni"]
-    B --> C["🌐 Selain"]
-    C --> D["🤖 Tekoäly"]
-    D --> E["🔊 Kuulet vastauksen"]
-```
+<div class="ketju" markdown>
+
+- 🗣️ Sinä puhut
+- 🎤 Mikrofoni
+- 🌐 Selain
+- 🤖 Tekoäly
+- 🔊 Kuulet vastauksen
+
+</div>
 
 ## Tee näin
 

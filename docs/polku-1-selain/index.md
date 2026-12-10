@@ -14,12 +14,14 @@ Et asenna mitään.
 
 ## Mitä teemme?
 
-```mermaid
-flowchart TD
-    A["1. Salli mikrofoni"] --> B["2. Avaa tekoäly"]
-    B --> C["3. Puhu tekoälylle"]
-    C --> D["4. Pidä tietosi turvassa"]
-```
+<div class="ketju" markdown>
+
+- 🎤 Salli mikrofoni
+- 🌐 Avaa tekoäly
+- 🗣️ Puhu tekoälylle
+- 🔒 Pidä tietosi turvassa
+
+</div>
 
 ⏱️ **Varaa aikaa:** noin tunti. Pidä taukoja aina, kun haluat.
 

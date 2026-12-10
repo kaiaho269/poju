@@ -12,7 +12,10 @@ aika: <rehellinen arvio aloittelijalle, esim. "10–20 minuuttia">
 
 ⏱️ **Varaa aikaa:** <aika>
 
-![<Alt-teksti: mitä kuvassa näkyy>](../kuvat/<polku>/<kuva>.png)
+<!-- Suora ketju: kuvakerivi. Haarautuva kaavio: Mermaid "flowchart TD". Ks. CONTRIBUTING.md → Asettelu. -->
+
+![<Alt-teksti: mitä kuvassa näkyy>](../kuvat/<polku>/<kuva>.png){ .puhelinkuva }
+<!-- Poista { .puhelinkuva }, jos kuva on otettu tietokoneelta. -->
 
 ## Tee näin
 
