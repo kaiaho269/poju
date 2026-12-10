@@ -1,0 +1,54 @@
+/* Poju: isompi teksti ja isot painikkeet, jotta sivuja on helppo lukea ja napauttaa. */
+
+.md-typeset {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Etusivun polkukortit */
+.polut {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.polut a.polku {
+  display: block;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  color: var(--md-default-fg-color);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.polut a.polku:hover,
+.polut a.polku:focus {
+  border-color: var(--md-accent-fg-color);
+  transform: translateY(-2px);
+}
+
+.polut .ikoni {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.polut .otsikko {
+  display: block;
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.polut .kuvaus {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Isot painikkeet */
+.md-typeset .md-button {
+  font-size: 1.05rem;
+  padding: 0.7em 1.6em;
+  border-radius: 0.75rem;
+}

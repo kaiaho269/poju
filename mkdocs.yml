@@ -1,0 +1,72 @@
+site_name: Poju
+site_description: Tekoäly tutuksi suomeksi, askel kerrallaan.
+site_url: https://kaiaho269.github.io/poju/
+repo_url: https://github.com/kaiaho269/poju
+repo_name: kaiaho269/poju
+edit_uri: edit/main/docs/
+copyright: Teksti ja kuvat CC BY-SA 4.0 · Koodi MIT
+
+theme:
+  name: material
+  language: fi
+  font: false            # Ei Google Fontsia: sivusto ei ota yhteyttä ulkopuolisiin fonttipalveluihin
+  icon:
+    logo: material/robot-happy-outline
+  favicon: kuvat/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Tumma tila
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Vaalea tila
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - content.action.edit
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: fi
+
+extra_css:
+  - tyyli.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Etusivu: index.md
+  - "Polku 1: Selain":
+      - polku-1-selain/index.md
+      - "1. Salli mikrofoni": polku-1-selain/1-mikrofoni.md
+  - "Polku 2: Peruskone": polku-2-peruskone/index.md
+  - "Polku 3: Pelikone": polku-3-pelikone/index.md
+  - "Polku 4: Kotilabra": polku-4-kotilabra/index.md
+  - Sanasto: sanasto.md
